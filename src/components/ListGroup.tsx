@@ -1,7 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 const ListGroup: React.FC = () => {
   const departments: string[] = ['Administration', 'Nursing', 'Pharmacy'];
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const handleClick = (event: React.MouseEvent<HTMLLIElement>, index: number) => {
+    console.log(`Department index: ${index}`, event);
+    setSelectedIndex(index);
+  };
 
   return (
     <>
@@ -11,7 +17,11 @@ const ListGroup: React.FC = () => {
       ) : (
         <ul className="list-group">
           {departments.map((department, index) => (
-            <li key={index} className="list-group-item">
+            <li
+              key={index}
+              className={`list-group-item ${selectedIndex === index ? 'active' : ''}`}
+              onClick={(e) => handleClick(e, index)}
+            >
               {department}
             </li>
           ))}
