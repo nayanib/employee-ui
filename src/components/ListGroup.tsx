@@ -1,28 +1,35 @@
 import React, { useState } from 'react';
 
-const ListGroup: React.FC = () => {
-  const departments: string[] = ['Administration', 'Nursing', 'Pharmacy'];
-  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+interface ListGroupProps {
+  heading: string;
+  items: string[];
+  initialIndex?: number; // optional: which item starts selected
+  onItemClick?: (item: string) => void; // optional: tell the parent which item was clicked
+}
 
-  const handleClick = (event: React.MouseEvent<HTMLLIElement>, index: number) => {
-    console.log(`Department index: ${index}`, event);
+const ListGroup: React.FC<ListGroupProps> = ({ heading, items, initialIndex, onItemClick }) => {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(initialIndex ?? null);
+
+  const handleClick = (event: React.MouseEvent<HTMLLIElement>, index: number, item: string) => {
+    console.log(`Item index: ${index}`, event);
     setSelectedIndex(index);
+    onItemClick?.(item);
   };
 
   return (
     <>
-      <h3>Departments</h3>
-      {departments.length === 0 ? (
-        <p>No departments available.</p>
+      <h3>{heading}</h3>
+      {items.length === 0 ? (
+        <p>No items available.</p>
       ) : (
         <ul className="list-group">
-          {departments.map((department, index) => (
+          {items.map((item, index) => (
             <li
-              key={index}
+              key={item}
               className={`list-group-item ${selectedIndex === index ? 'active' : ''}`}
-              onClick={(e) => handleClick(e, index)}
+              onClick={(e) => handleClick(e, index, item)}
             >
-              {department}
+              {item}
             </li>
           ))}
         </ul>
